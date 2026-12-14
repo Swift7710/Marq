@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Dhamar Malik Ibrahim — Crimson Digital Fortress</title>
+        <link rel="stylesheet" href="style.css" />
+        <!-- Supabase JS SDK v2 via CDN -->
+        <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    </head>
+
+    <body id="public-page">
+        <!-- 1. Hero Section -->
+        <header id="hero-section" class="container">
+            <p id="portfolio-theme" class="badge">Crimson Digital Fortress</p>
+            <h1 id="owner-name">Dhamar Malik Ibrahim</h1>
+            <p id="owner-role" class="subtitle">The Fortress Designer</p>
+            <p id="owner-hook" class="hook-text">
+                Saya adalah The Fortress Designer yang memiliki ketertarikan pada teknologi dan game story. Saya senang
+                mengeksplorasi ide, berpikir strategis, dan terus mengembangkan kemampuan dalam membangun website yang
+                kreatif, terstruktur, dan bermanfaat.
+            </p>
+            <div id="hero-actions" class="hero-actions">
+                <a id="social-link" class="btn btn-primary"
+                    href="https://www.instagram.com/markwleoo?lqvp=NWtrMHl0NjR5YXp1" target="_blank"
+                    rel="noopener noreferrer">
+                    Instagram (@markwleoo)
+                </a>
+            </div>
+        </header>
+
+        <main id="main-content" class="container">
+            <!-- 2. Section 3 Pilar (Grid 3 Kolom Statis) -->
+            <section id="pillars-section" class="section">
+                <h2 id="pillars-heading" class="section-title">3 Pilar Utama</h2>
+                <div id="pillars-grid" class="grid-3">
+                    <article id="pillar-1" class="card">
+                        <h3>Pilar 1 &mdash; Teknologi &amp; Pengembangan Web</h3>
+                        <p>
+                            Saya tertarik mempelajari HTML, CSS, dan JavaScript untuk membangun website yang kreatif,
+                            menarik, terstruktur, dan mudah digunakan.
+                        </p>
+                    </article>
+
+                    <article id="pillar-2" class="card">
+                        <h3>Pilar 2 &mdash; Game Story &amp; Eksplorasi Dunia Digital</h3>
+                        <p>
+                            Saya menyukai game yang memiliki cerita menarik, dunia yang luas, serta konsep dan karakter
+                            yang unik. Dari hobi ini, saya mendapatkan inspirasi untuk mengembangkan kreativitas dan
+                            ide-ide baru.
+                        </p>
+                    </article>
+
+                    <article id="pillar-3" class="card">
+                        <h3>Pilar 3 &mdash; Eksplorasi &amp; Strategi</h3>
+                        <p>
+                            Saya senang mengeksplorasi hal-hal baru, berpikir kritis, dan mencari solusi dari berbagai
+                            masalah. Saya ingin membangun kebiasaan belajar secara konsisten serta terus mengembangkan
+                            kemampuan untuk menciptakan karya digital yang lebih baik.
+                        </p>
+                    </article>
+                </div>
+            </section>
+
+            <!-- 3. Galeri / Daftar Konten Dinamis (Read) -->
+            <section id="portfolio-section" class="section">
+                <h2 id="portfolio-heading" class="section-title">Galeri Karya &amp; Catatan Dunia Digital</h2>
+                <div id="portfolio-grid" class="grid-3">
+                    <!-- Kartu konten akan dirender secara dinamis oleh app.js -->
+                </div>
+                <p id="portfolio-empty-state" class="empty-state hidden">
+                    Belum ada karya yang ditampilkan.
+                </p>
+            </section>
+
+            <!-- 4. Section Penutup / Manifesto -->
+            <section id="manifesto-section" class="section manifesto-box">
+                <h2 id="manifesto-heading" class="section-title">Prinsip Kerja</h2>
+                <blockquote id="manifesto-quote">
+                    &ldquo;Bangun dengan ide, kembangkan dengan logika, dan sempurnakan dengan konsistensi.&rdquo;
+                </blockquote>
+            </section>
+        </main>
+
+        <!-- 5. Footer -->
+        <footer id="site-footer" class="container footer">
+            <p id="copyright-text">&copy; 2026 Dhamar Malik Ibrahim &mdash; Crimson Digital Fortress.</p>
+            <a id="admin-login-link" href="admin.html" class="footer-admin-link">Admin Login</a>
+        </footer>
+
+        <!-- Modal Detail Konten -->
+        <div id="detail-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <div id="modal-backdrop" class="modal-backdrop"></div>
+            <div id="modal-dialog" class="modal-dialog">
+                <button id="modal-close-btn" class="modal-close" type="button" aria-label="Tutup modal">&times;</button>
+                <img id="modal-image" class="modal-image" src="https://placehold.co/600x400"
+                    alt="Gambar sampul karya" />
+                <div id="modal-body" class="modal-body">
+                    <span id="modal-category" class="badge">Kategori</span>
+                    <h3 id="modal-title">Judul Karya</h3>
+                    <p id="modal-content"></p>
+                </div>
+            </div>
+        </div>
+
+        <script src="app.js"></script>
+    </body>
+
+</html>

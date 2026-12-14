@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Admin Mini CMS — Crimson Digital Fortress</title>
+        <link rel="stylesheet" href="style.css" />
+        <!-- Supabase JS SDK v2 via CDN -->
+        <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    </head>
+
+    <body id="admin-page">
+        <header id="admin-header" class="container admin-header">
+            <div>
+                <p class="badge">Mini CMS &mdash; Crimson Digital Fortress</p>
+                <h1 id="admin-page-title">Panel Admin Portofolio</h1>
+            </div>
+            <div id="admin-header-actions" class="admin-header-actions">
+                <a id="back-to-portfolio-link" href="index.html" class="btn btn-secondary">
+                    &larr; Kembali ke Portofolio
+                </a>
+                <button id="logout-btn" type="button" class="btn btn-danger hidden">
+                    Logout
+                </button>
+            </div>
+        </header>
+
+        <main id="admin-main" class="container">
+            <!-- Section Login (Tampil saat BELUM login) -->
+            <section id="login-section" class="section card auth-card">
+                <h2 id="login-heading">Login Admin</h2>
+                <p class="muted-text">
+                    Masuk menggunakan akun admin untuk mengelola konten portofolio.
+                </p>
+                <p class="hint-text">
+                    Mode Dummy Lokal: email <code>admin@fortress.dev</code> &amp; password <code>admin123</code>
+                </p>
+
+                <form id="login-form" class="form-stack">
+                    <div class="form-group">
+                        <label for="login-email">Email</label>
+                        <input id="login-email" type="email" name="email" placeholder="admin@fortress.dev" required />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <input id="login-password" type="password" name="password" placeholder="Masukkan password"
+                            required />
+                    </div>
+
+                    <p id="login-error" class="status-message error hidden"></p>
+
+                    <button id="login-submit-btn" type="submit" class="btn btn-primary">
+                        Masuk ke Dashboard
+                    </button>
+                </form>
+            </section>
+
+            <!-- Dashboard Mini CMS (Tampil saat SUDAH login) -->
+            <div id="cms-dashboard" class="hidden">
+                <!-- Form Tambah Konten (Create) -->
+                <section id="add-content-section" class="section card">
+                    <h2 id="add-content-heading">Tambah Konten Baru</h2>
+                    <form id="add-content-form" class="form-stack">
+                        <div class="form-group">
+                            <label for="input-title">Judul Karya / Artikel</label>
+                            <input id="input-title" type="text" name="title"
+                                placeholder="Contoh: Arsitektur Lore Crimson Citadel" required />
+                        </div>
+
+                        <div class="form-group">
+                            <label for="input-category">Kategori</label>
+                            <input id="input-category" type="text" name="category"
+                                placeholder="Contoh: Game Story / Web Development / Strategi" required />
+                        </div>
+
+                        <div class="form-group">
+                            <label for="input-image-url">URL Gambar (Opsional)</label>
+                            <input id="input-image-url" type="url" name="image_url"
+                                placeholder="https://contoh.com/gambar.jpg (kosongkan untuk placeholder)" />
+                        </div>
+
+                        <div class="form-group">
+                            <label for="input-summary">Ringkasan Singkat</label>
+                            <input id="input-summary" type="text" name="summary"
+                                placeholder="Ringkasan 1-2 kalimat untuk tampilan kartu portofolio" required />
+                        </div>
+
+                        <div class="form-group">
+                            <label for="input-content">Isi Lengkap</label>
+                            <textarea id="input-content" name="content" rows="5"
+                                placeholder="Tuliskan penjelasan lengkap karya, konsep dunia digital, atau catatan pengembangan..."
+                                required></textarea>
+                        </div>
+
+                        <p id="form-status" class="status-message hidden"></p>
+
+                        <button id="submit-content-btn" type="submit" class="btn btn-primary">
+                            Simpan Konten
+                        </button>
+                    </form>
+                </section>
+
+                <!-- Daftar Kelola & Hapus Konten (Read & Delete) -->
+                <section id="manage-content-section" class="section card">
+                    <h2 id="manage-content-heading">Daftar Konten Portofolio</h2>
+                    <div id="admin-content-list" class="admin-list">
+                        <!-- Daftar konten admin akan dirender secara dinamis oleh app.js -->
+                    </div>
+                    <p id="admin-empty-state" class="empty-state hidden">
+                        Belum ada konten di database.
+                    </p>
+                </section>
+            </div>
+        </main>
+
+        <script src="app.js"></script>
+    </body>
+
+</html>
